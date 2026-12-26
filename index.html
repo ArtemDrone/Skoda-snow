@@ -54,6 +54,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bb8c9;fon
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {gunzipSync} from 'https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js';
+
+async function decompressGzip(buf){
+ if(typeof DecompressionStream!=='undefined'){
+  try{return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}
+  catch(e){console.warn('Native gzip failed, using fallback:',e);}
+ }
+ const out=gunzipSync(new Uint8Array(buf));
+ return out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength);
+}
 
 const canvas=document.querySelector('#game');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
@@ -87,7 +97,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),snow);ground.rotati
 // Load the uploaded snowy road asset, decompress it and tile it into a continuous route.
 const roadChunks=[];
 fetch('./snowy_road.glb.gz').then(r=>{if(!r.ok)throw new Error('Road HTTP '+r.status);return r.arrayBuffer();})
-.then(buf=>new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+.then(buf=>decompressGzip(buf))
 .then(buf=>new GLTFLoader().parseAsync(buf,''))
 .then(gltf=>{
  const source=gltf.scene;
@@ -137,7 +147,7 @@ for(let i=0;i<16;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),sn
 let car=new THREE.Group();scene.add(car);
 let carModel=null;
 const rivals=[];
-fetch('./skoda_octavia.glb.gz').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(buf=>new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()).then(buf=>new GLTFLoader().parse(buf,'',g=>{
+fetch('./skoda_octavia.glb.gz').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(buf=>decompressGzip(buf)).then(buf=>new GLTFLoader().parse(buf,'',g=>{
  carModel=g.scene;
  const box=new THREE.Box3().setFromObject(carModel), size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
  carModel.position.sub(center);
@@ -157,7 +167,7 @@ fetch('./skoda_octavia.glb.gz').then(r=>{if(!r.ok)throw new Error('HTTP '+r.stat
 },e=>{
  document.querySelector('#loading').innerHTML='Не удалось загрузить 3D-модель.<small>Проверь, что skoda_octavia.glb.gz загружен рядом с index.html и есть интернет.</small>';
  console.error(e);
-})).catch(e=>{document.querySelector('#loading').innerHTML='Ошибка загрузки 3D-модели.<small>Проверь файл skoda_octavia.glb.gz.</small>';console.error(e);});
+})).catch(e=>{document.querySelector('#loading').innerHTML='Ошибка загрузки 3D-модели.<small>'+String(e?.message||e)+' · skoda_octavia.glb.gz</small>';console.error(e);});
 
 // Snow particles
 const snowGeo=new THREE.BufferGeometry(), count=650, positions=new Float32Array(count*3);

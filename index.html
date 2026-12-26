@@ -150,11 +150,11 @@ const rivals=[];
 fetch('./skoda_octavia.glb.gz').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(buf=>decompressGzip(buf)).then(buf=>new GLTFLoader().parse(buf,'',g=>{
  carModel=g.scene;
  const box=new THREE.Box3().setFromObject(carModel), size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
- carModel.position.sub(center);
- // Put the lowest point of the wheels/body just above the road surface.
- carModel.position.y += center.y-box.min.y;
- // Model is scaled to a plausible road-car length of about 4.6 m.
- carModel.scale.setScalar(4.6/Math.max(size.x,size.z));
+ // Scale first, then place the model using its ORIGINAL bounding box.
+ // This keeps the lowest point exactly at the road surface after scaling.
+ const carScale=4.6/Math.max(size.x,size.z);
+ carModel.scale.setScalar(carScale);
+ carModel.position.set(-center.x*carScale, -box.min.y*carScale-0.08, -center.z*carScale);
  carModel.rotation.y=Math.PI;
  carModel.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material)o.material.side=THREE.FrontSide;}});
  car.add(carModel);

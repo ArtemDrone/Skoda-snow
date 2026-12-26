@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Škoda Octavia — Snow Racer</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8df;font-family:Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bb8c9;font-family:Inter,Arial,sans-serif}
 #game{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 5px #142c40}
-#top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start}
-.panel{background:#071521b8;border:1px solid #ffffff35;border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px)}
-#speed{font-size:30px;font-weight:800;line-height:1}#unit{font-size:11px;opacity:.8;letter-spacing:2px}
-#gear{font-size:14px;margin-top:5px}#title{font-weight:800;letter-spacing:1px;font-size:13px}
-#hint{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:12px;background:#07152188;padding:7px 12px;border-radius:20px;white-space:nowrap}
-#controls{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 18px;pointer-events:none}
-.pad{display:flex;gap:12px;pointer-events:auto}
-.ctrl{width:66px;height:66px;border-radius:18px;border:1px solid #ffffff70;background:#071521a8;color:white;font-size:26px;font-weight:bold;touch-action:none;user-select:none;box-shadow:0 5px 16px #0005}
-.ctrl:active,.ctrl.down{background:#e8f7ffcc;color:#102435}
-#rightpad{gap:10px}#gas{height:82px;width:78px;background:#168b52c9}#brake{height:64px;width:68px;background:#a62d35c9;font-size:14px}
-#reset{position:absolute;right:14px;top:82px;pointer-events:auto;border:0;border-radius:10px;background:#071521aa;color:white;padding:8px 11px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#b8d8e8,#eaf5fa);color:#152b3b;font-weight:700;z-index:5}
-#loading small{display:block;font-weight:400;text-align:center;margin-top:8px}
-@media(min-width:800px){.ctrl{width:72px;height:72px}#controls{padding:0 30px 24px}}
+#hud{position:fixed;inset:0;pointer-events:none;color:#f5fbff;text-shadow:0 2px 8px #061521}
+#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.panel{background:linear-gradient(145deg,#102536e8,#071522cf);border:1px solid #d8efff55;border-radius:16px;padding:10px 13px;backdrop-filter:blur(14px);box-shadow:0 8px 24px #07152235}
+#speed{font-size:clamp(29px,7vw,42px);font-weight:850;line-height:.95;letter-spacing:-1px}
+#unit{font-size:10px;opacity:.82;letter-spacing:2px;margin-top:5px}
+#gear{font-size:11px;margin-top:7px;letter-spacing:1px;color:#c6e4f2}
+#title{font-weight:800;letter-spacing:1px;font-size:clamp(10px,2.7vw,14px);max-width:48%;text-align:right}
+#hint{position:absolute;top:82px;left:50%;transform:translateX(-50%);font-size:10px;background:#102536b8;border:1px solid #ffffff30;padding:8px 12px;border-radius:20px;white-space:nowrap;backdrop-filter:blur(8px)}
+#controls{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:none}
+.pad{display:flex;gap:9px;pointer-events:auto}
+.ctrl{width:clamp(58px,16vw,76px);height:clamp(58px,16vw,76px);border-radius:19px;border:1px solid #ffffff65;background:linear-gradient(145deg,#172e40e8,#071522d9);color:white;font-size:25px;font-weight:bold;touch-action:none;user-select:none;box-shadow:0 7px 20px #0005,inset 0 1px #ffffff30}
+.ctrl:active,.ctrl.down{filter:brightness(1.45);transform:scale(.97)}
+#rightpad{gap:9px}#gas{height:clamp(68px,19vw,86px);width:clamp(66px,18vw,82px);background:linear-gradient(145deg,#28a76d,#087443)}#brake{height:clamp(58px,16vw,72px);width:clamp(66px,18vw,78px);background:linear-gradient(145deg,#c44e58,#862632);font-size:12px}
+#reset{position:absolute;right:10px;top:82px;pointer-events:auto;border:1px solid #ffffff45;border-radius:12px;background:#102536d9;color:white;padding:9px 13px;backdrop-filter:blur(8px)}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#a9c8d9,#eaf3f6);color:#152b3b;font-weight:800;z-index:5;letter-spacing:1px}
+#loading small{display:block;font-weight:400;text-align:center;margin-top:10px;letter-spacing:0}
+@media(min-width:800px){#controls{padding:0 30px 24px}.ctrl{width:78px;height:78px}}
 </style>
 </head>
 <body>
@@ -54,7 +57,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas=document.querySelector('#game');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -73,14 +76,14 @@ sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.r
 
 const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
 const snow=mat(0xeaf3f7), ice=mat(0x9bbdce), dark=mat(0x283642), pine=mat(0x24483f), trunk=mat(0x574a3d);
-const roadMat=mat(0x667985), lineMat=mat(0xe8f1f5), barrierMat=mat(0xdce5e9);
+const roadMat=mat(0x566873), lineMat=mat(0xf1f5f6), barrierMat=mat(0xdce5e9);\nconst asphaltCanvas=document.createElement('canvas');asphaltCanvas.width=512;asphaltCanvas.height=512;\nconst ax=asphaltCanvas.getContext('2d');ax.fillStyle='#566873';ax.fillRect(0,0,512,512);\nfor(let i=0;i<22000;i++){const v=65+Math.random()*75;ax.fillStyle='rgba('+v+','+(v+9)+','+(v+14)+','+(Math.random()*.2)+')';const x=Math.random()*512,y=Math.random()*512;ax.fillRect(x,y,1+Math.random()*2,1+Math.random()*2);}\nfor(const x of [165,345]){ax.strokeStyle='rgba(20,35,45,.20)';ax.lineWidth=15;ax.beginPath();ax.moveTo(x,0);ax.lineTo(x+4,512);ax.stroke();}\nconst asphaltTex=new THREE.CanvasTexture(asphaltCanvas);asphaltTex.wrapS=asphaltTex.wrapT=THREE.RepeatWrapping;asphaltTex.repeat.set(1,20);asphaltTex.colorSpace=THREE.SRGBColorSpace;roadMat.map=asphaltTex;roadMat.needsUpdate=true;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),snow);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-const road=new THREE.Mesh(new THREE.PlaneGeometry(13,260),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,-.04,-85);road.receiveShadow=true;scene.add(road);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(14,360),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,-.04,-155);road.receiveShadow=true;scene.add(road);
 for(let x of [-6.25,6.25]){
- const edge=new THREE.Mesh(new THREE.BoxGeometry(.13,.04,260),lineMat);edge.position.set(x,.01,-85);scene.add(edge);
+ const edge=new THREE.Mesh(new THREE.BoxGeometry(.13,.04,360),lineMat);edge.position.set(x,.01,-155);scene.add(edge);
 }
 const dashes=[];
-for(let z=20;z>-220;z-=12){const m=new THREE.Mesh(new THREE.BoxGeometry(.14,.025,5),lineMat);m.position.set(0,.015,z);scene.add(m);dashes.push(m);}
+for(let z=20;z>-330;z-=12){const m=new THREE.Mesh(new THREE.BoxGeometry(.14,.025,5),lineMat);m.position.set(0,.015,z);scene.add(m);dashes.push(m);}
 const barriers=[];
 for(let side of [-1,1]) for(let z=15;z>-220;z-=9){
  const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.65,7.5),barrierMat);b.position.set(side*7,.28,z);b.castShadow=true;b.receiveShadow=true;scene.add(b);barriers.push(b);
@@ -93,7 +96,7 @@ function tree(x,z,s=1){
  for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.0-i*.13,2.1,7),pine);c.position.y=1.5+i*.85;c.castShadow=true;g.add(c);}
  scene.add(g);trees.push(g);
 }
-for(let z=22;z>-220;z-=9){tree(-10-Math.random()*12,z,0.8+Math.random()*.7);tree(10+Math.random()*12,z-4,0.8+Math.random()*.7);}
+for(let z=22;z>-330;z-=10){tree(-11-Math.random()*17,z,1.0+Math.random()*.9);tree(11+Math.random()*17,z-4,1.0+Math.random()*.9);}
 for(let i=0;i<16;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),snow);h.scale.set(12+Math.random()*14,2+Math.random()*5,8+Math.random()*12);h.position.set((Math.random()<.5?-1:1)*(22+Math.random()*45),-1,Math.random()*-210);scene.add(h);}
 
 // Player car: load the supplied full 3D model.
@@ -126,7 +129,7 @@ fetch('./skoda_octavia.glb.gz').then(r=>{if(!r.ok)throw new Error('HTTP '+r.stat
 const snowGeo=new THREE.BufferGeometry(), count=650, positions=new Float32Array(count*3);
 for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*36;positions[i*3+1]=Math.random()*15;positions[i*3+2]=-Math.random()*100;}
 snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-const flakes=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.11,transparent:true,opacity:.8}));scene.add(flakes);
+const flakes=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.075,transparent:true,opacity:.72}));scene.add(flakes);
 
 const keys={left:false,right:false,gas:false,brake:false};
 document.querySelectorAll('[data-key]').forEach(b=>{
@@ -156,9 +159,9 @@ function animate(now){
   distance+=speed*dt;
   // World streams toward the player.
   const dz=speed*dt*1.35;
-  for(const d of dashes){d.position.z+=dz;if(d.position.z>12)d.position.z-=240;}
-  for(const b of barriers){b.position.z+=dz;if(b.position.z>15)b.position.z-=234;}
-  for(const t of trees){t.position.z+=dz;if(t.position.z>18)t.position.z-=240;}
+  for(const d of dashes){d.position.z+=dz;if(d.position.z>12)d.position.z-=348;}
+  for(const b of barriers){b.position.z+=dz;if(b.position.z>15)b.position.z-=342;}
+  for(const t of trees){t.position.z+=dz;if(t.position.z>18)t.position.z-=348;}
   for(const r of rivals){
    r.group.position.z+=dz*(1.12-r.pace*.35);
    r.group.position.x=r.baseX+Math.sin(distance*.012+r.baseX)*.28;
